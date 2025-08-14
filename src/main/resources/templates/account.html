@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>My Account</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container" style="padding:40px; max-width:800px; margin:40px auto;">
+    <h2>My Account</h2>
+    <div id="accountInfo">
+      <p><strong>Name:</strong> <span id="acc-name"></span></p>
+      <p><strong>Email:</strong> <span id="acc-email"></span></p>
+      <p><strong>UID:</strong> <span id="acc-uid"></span></p>
+      <button id="acc-logout" class="btn">Sign Out</button>
+    </div>
+  </div>
+
+  <script type="module" src="/auth.js"></script>
+  <script>
+    (async () => {
+      const user = await window.requireAuth('/auth.html');
+      if (!user) return;
+      document.getElementById('acc-name').textContent = user.displayName || '—';
+      document.getElementById('acc-email').textContent = user.email || '—';
+      document.getElementById('acc-uid').textContent = user.uid || '—';
+      document.getElementById('acc-logout').addEventListener('click', async () => {
+        await window.firebaseAuth.signOut();
+        location.href = '/';
+      });
+    })();
+  </script>
+</body>
+</html>

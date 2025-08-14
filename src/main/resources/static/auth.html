@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Sign Up</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Login / Sign Up</h1>
+
+    <!-- Email -->
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Enter your email" />
+
+    <!-- Password -->
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter your password" />
+
+    <!-- Forgot password -->
+    <a href="#" class="forgot-password" id="forgotPasswordLink">Forgot Password?</a>
+
+    <!-- Buttons -->
+    <button id="loginBtn">Sign In</button>
+    <button id="signupBtn">Sign Up</button>
+    <button class="google-btn" id="googleBtn">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo">
+      Sign in with Google
+    </button>
+
+    <!-- Error message -->
+    <p id="message" class="error"></p>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+      <p>Need an account? Click "Sign Up" above.</p>
+    </div>
+  </div>
+
+  <!-- Firebase Auth helper -->
+  <script type="module" src="auth.js"></script>
+
+  <!-- Page Logic -->
+  <script>
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('message');
+
+    // Login
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      message.textContent = '';
+      try {
+        await window.firebaseAuth.signIn(emailInput.value, passwordInput.value);
+        redirectAfterLogin();
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+
+    // Sign Up
+    document.getElementById('signupBtn').addEventListener('click', async () => {
+      message.textContent = '';
+      try {
+        await window.firebaseAuth.signUp(emailInput.value, passwordInput.value);
+        redirectAfterLogin();
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+
+    // Google Sign-In
+    document.getElementById('googleBtn').addEventListener('click', async () => {
+      message.textContent = '';
+      try {
+        await window.firebaseAuth.googleSignIn();
+        redirectAfterLogin();
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+
+    // Forgot Password
+    document.getElementById('forgotPasswordLink').addEventListener('click', async (e) => {
+      e.preventDefault();
+      message.textContent = '';
+      try {
+        const resultMsg = await window.firebaseAuth.forgotPassword(emailInput.value);
+        alert(resultMsg);
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+
+    function redirectAfterLogin() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirect = urlParams.get('redirect') || '/';
+      window.location.href = redirect;
+    }
+  </script>
+</body>
+</html>

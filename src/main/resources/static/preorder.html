@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pre-Book Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #10b981;
+      --accent: #f59e0b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background-color: #f1f5f9;
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .prebook-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 500px;
+      overflow: hidden;
+    }
+    .prebook-header {
+      background: var(--primary);
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+    .prebook-header h2 {
+      font-weight: 600;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+    .prebook-header p {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+    .prebook-form {
+      padding: 24px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .prebook-price {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .price-amount {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-submit:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+    .payment-methods {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .payment-methods img {
+      height: 24px;
+      opacity: 0.7;
+    }
+    #UPI {
+      height: 40px;
+      opacity: 0.7;
+      margin-top: -12px;
+      margin-left: -6px;
+    }
+    .secure-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    @media (max-width: 480px) {
+      .prebook-container {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="prebook-container" style="display:none" id="prebookBox">
+    <div class="prebook-header">
+      <h2>Exclusive First Access</h2>
+      <p>Pre-Book Your Hoopoe</p>
+    </div>
+
+    <form class="prebook-form" id="prebookForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" class="form-control" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" class="form-control" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" class="form-control" required readonly />
+      </div>
+
+      <div class="form-group">
+        <label for="city">Address</label>
+        <input type="text" id="city" class="form-control" required />
+      </div>
+
+      <div class="form-group">
+        <label for="model">Model Selected</label>
+        <input type="text" id="model" class="form-control" readonly />
+      </div>
+
+      <div class="prebook-price">
+        <span>Pre-booking Amount</span>
+        <span class="price-amount">₹500</span>
+      </div>
+
+      <button type="submit" class="btn-submit">Pay & Reserve Now</button>
+    </form>
+  </div>
+
+  <!-- Import auth.js from the static root -->
+  <script type="module">
+    import { requireAuth } from '/auth.js';
+
+    (async () => {
+      const user = await requireAuth('/auth.html');
+      if (!user) return;
+
+      document.getElementById('prebookBox').style.display = 'block';
+
+      if (user.displayName) document.getElementById('fullName').value = user.displayName;
+      document.getElementById('email').value = user.email;
+
+      const params = new URLSearchParams(location.search);
+      const model = params.get('model');
+      if (model) document.getElementById('model').value = decodeURIComponent(model);
+    })();
+
+    document.getElementById('prebookForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = firebaseAuth.getCurrentUser();
+      if (!user) {
+        window.location.href = '/auth.html?redirect=' + encodeURIComponent(location.pathname + location.search);
+        return;
+      }
+
+      const payload = {
+        uid: user.uid,
+        name: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        model: document.getElementById('model').value.trim(),
+        amount: 500
+      };
+
+      alert('Prebook ready. Replace this alert with gateway integration. Data: ' + JSON.stringify(payload));
+    });
+  </script>
+</body>
+</html>

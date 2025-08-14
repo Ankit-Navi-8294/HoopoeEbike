@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hoopoe E-Bikes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="logo-container">
+      <div class="logo-left">
+        <img src="/bird_logo.jpg" alt="Hoopoe E-Bikes Small Logo" class="logo-img-small"/>
+      </div>
+      <div class="logo-right">
+        <img src="/logo.jpg" alt="Hoopoe E-Bikes Large Logo" class="logo-img-large"/>
+      </div>
+    </div>
+    <button class="menu-toggle" id="mobile-menu" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#models">Products</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="right-nav">
+      <a id="nav-login" href="/auth.html" class="login-btn" style="display:inline-flex; align-items:center;">
+        <i class="fas fa-sign-in-alt"></i>&nbsp; Login
+      </a>
+      <div id="nav-profile-wrap" class="dropdown" style="display:none; align-items:center; gap:10px;">
+        <a href="/account.html" id="nav-profile" class="profile-icon" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+          <i class="fas fa-user-circle" style="font-size:20px;"></i>
+          <span id="nav-profile-name" style="font-weight:600;"></span>
+        </a>
+        <div class="dropdown-menu" style="right:0;">
+          <a href="/account.html">My Account</a>
+          <a id="nav-logout" href="#" onclick="(async()=>{try{await window.firebaseAuth?.signOut(); location.href='/';}catch(e){console.error(e);}})(); return false;">Sign Out</a>
+        </div>
+      </div>
+      <a href="/preorder.html" class="prebook-btn">
+        <i class="fas fa-calendar-check"></i> Prebook
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-media-container">
+      <video class="hero-media active" id="hero-video-1" autoplay muted playsinline loop preload="auto">
+        <source src="/hero-video-1.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+      <video class="hero-media" id="hero-video" autoplay muted playsinline loop preload="auto">
+        <source src="/hero-video.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+      <video class="hero-media" id="hero-video-2" autoplay muted playsinline loop preload="auto">
+        <source src="/hero-video-2.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <!--<div class="hero-content">
+      <h1>Ride the Future Today</h1>
+      <p>Experience the perfect blend of power, style, and eco-friendly mobility</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" data-scroll="#models">Explore Models</button>
+        <button class="btn btn-secondary" data-scroll=".video-section">Watch Video</button>
+      </div>-->
+    </div>
+  </section>
+
+  <h2 class="sec2Heading">Choose the perfect e-bike for your lifestyle from our premium collection</h2>
+
+  <!-- BIG VIDEO SECTION -->
+  <section class="video-section">
+    <video autoplay muted loop playsinline class="fullscreen-video" preload="auto">
+      <source src="/videoSec.mp4" type="video/mp4"/>
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- MODELS -->
+  <section class="section" id="models">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Electric Bike Models</h2>
+      </div>
+      <div class="models-grid">
+        <div class="model-card animate-on-scroll">
+          <div class="model-image">
+            <img src="/img4.png" alt="Urban Commuter E-Bike"/>
+          </div>
+          <div class="model-content">
+            <h3 class="model-title">Urban Commuter (Base)</h3>
+            <div class="model-price">₹33,999</div>
+            <div class="model-colors">
+              <span class="color-option active" style="background-color:#2c3e50;" title="Midnight Black"></span>
+              <span class="color-option" style="background-color:#7f8c8d;" title="Slate Gray"></span>
+              <span class="color-option" style="background-color:#e74c3c;" title="Ruby Red"></span>
+            </div>
+            <a href="/model-urban" class="model-details-btn">View Details</a>
+          </div>
+        </div>
+        <div class="model-card animate-on-scroll" style="transition-delay:0.2s;">
+          <div class="model-image">
+            <img src="/img5.png" alt="Explorer Pro E-Bike"/>
+          </div>
+          <div class="model-content">
+            <h3 class="model-title">Explorer Pro (Mid)</h3>
+            <div class="model-price">₹36,999</div>
+            <div class="model-colors">
+              <span class="color-option active" style="background-color:#16a085;" title="Forest Green"></span>
+              <span class="color-option" style="background-color:#f39c12;" title="Sunset Orange"></span>
+              <span class="color-option" style="background-color:#3498db;" title="Ocean Blue"></span>
+            </div>
+            <a href="/model-explorer" class="model-details-btn">View Details</a>
+          </div>
+        </div>
+        <div class="model-card animate-on-scroll" style="transition-delay:0.4s;">
+          <div class="model-image">
+            <img src="/img10.png" alt="Performance Pro E-Bike"/>
+          </div>
+          <div class="model-content">
+            <h3 class="model-title">Performance Pro (Pro)</h3>
+            <div class="model-price">₹39,999</div>
+            <div class="model-colors">
+              <span class="color-option active" style="background-color:#2c3e50;" title="Carbon Black"></span>
+              <span class="color-option" style="background-color:#e74c3c;" title="Racing Red"></span>
+              <span class="color-option" style="background-color:#ecf0f1;" title="Pearl White"></span>
+            </div>
+            <a href="/model-performance" class="model-details-btn">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="section advantages-section" id="advantages">
+    <div class="container">
+      <div class="section-title">
+        <h2 style="color:white;">Why Choose Electric?</h2>
+        <p style="color:#bdc3c7;">Discover the benefits of riding an eco-friendly e-bike</p>
+      </div>
+      <div class="advantages-grid">
+        <div class="advantage-card animate-on-scroll">
+          <div class="advantage-icon"><i class="fas fa-leaf"></i></div>
+          <h3 class="advantage-title">CO₂ Reduction</h3>
+          <p class="advantage-description">Save up to 1.3 tons of CO₂ emissions per year by commuting with our e-bikes instead of a car.</p>
+        </div>
+        <div class="advantage-card animate-on-scroll" style="transition-delay:0.2s;">
+          <div class="advantage-icon"><i class="fas fa-recycle"></i></div>
+          <h3 class="advantage-title">Circular Design</h3>
+          <p class="advantage-description">Our bikes are designed to be modular, repairable, and recyclable.</p>
+        </div>
+        <div class="advantage-card animate-on-scroll" style="transition-delay:0.4s;">
+          <div class="advantage-icon"><i class="fas fa-tree"></i></div>
+          <h3 class="advantage-title">One Ride, One Tree</h3>
+          <p class="advantage-description">We plant a tree for every 100 miles you ride.</p>
+        </div>
+        <div class="advantage-card animate-on-scroll" style="transition-delay:0.6s;">
+          <div class="advantage-icon"><i class="fas fa-cubes"></i></div>
+          <h3 class="advantage-title">Sustainable Materials</h3>
+          <p class="advantage-description">We use recycled aluminium and sustainable packaging.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Have questions? Get in touch with our team</p>
+      </div>
+      <div class="contact-container">
+        <form id="contact-form" action="/contact" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required/>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+          <div th:if="${message}" class="form-message success">[[${message}]]</div>
+          <div th:if="${error}" class="form-message error">[[${error}]]</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Hoopoe E-Bikes</h3>
+          <p>Ride the future today with our premium electric bikes designed for performance, style, and sustainability.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#models">Products</a></li>
+            <li><a href="#advantages">Advantages</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Products</h3>
+          <ul>
+            <li><a href="#">Urban Commuter</a></li>
+            <li><a href="#">Explorer Pro</a></li>
+            <li><a href="#">Performance Pro</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Service Plans</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> First Floor, 741, Ramteerth Nagar, Lakshmipuri Layout, Auto Nagar, Belagavi, Karnataka 590015 </li>
+            <li><i class="fas fa-phone"></i> 8884395889</li>
+            <li><i class="fas fa-envelope"></i>hoopoebikes@gmail.com </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 Hoopoe E-Bikes. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="/auth.js"></script>
+  <script src="/script.js"></script>
+
+  <!-- WhatsApp Chat Button -->
+  <div class="whatsapp-container">
+    <a href="https://wa.me/918884395889?text=Aaj%20complete%20Kr%20Website" target="_blank" rel="noopener" class="whatsapp-button">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo"/>
+    </a>
+  </div>
+</body>
+</html>
